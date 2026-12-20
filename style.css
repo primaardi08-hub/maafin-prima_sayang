@@ -1,0 +1,45 @@
+/* Bingkai Foto Polaroid Menyesuaikan Rasio Asli */
+        .photo-frame {
+            background: #ffffff;
+            padding: 10px 10px 16px 10px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            margin: 14px auto 18px auto;
+            display: inline-block;
+            max-width: 100%;
+            border: 1px solid #fce4ec;
+            transform: rotate(-2deg);
+            animation: sway 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        .photo-frame.tilt-right {
+            transform: rotate(2deg);
+            animation: swayRight 4s ease-in-out infinite;
+        }
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.03);
+            animation-play-state: paused;
+        }
+        .photo-box {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .photo-box img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 290px; /* Batas tinggi biar nggak kegedean di layar */
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+        /* Hapus rotasi paksa di photo-2 biar tidak terpotong */
+        .photo-1, .photo-2, .photo-3 {
+            object-position: center;
+            transform: none;
+        }

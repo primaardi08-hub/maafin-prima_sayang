@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Sayangku, dari Prima Ardiansyah</title>
+    <link href=<link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e3f2fd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            padding: 36px 26px;
+            border-radius: 26px;
+            box-shadow: 0 15px 35px rgba(236, 64, 122, 0.12);
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .step {
+            display: none;
+            animation: fadeIn 0.55s ease forwards;
+        }
+        .step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .icon {
+            font-size: 46px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 2.8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+        h1 {
+            color: #d81b60;
+            font-size: 21px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        p {
+            line-height: 1.7;
+            font-size: 14.5px;
+            margin-bottom: 14px;
+            color: #555;
+        }
+        .highlight-name {
+            color: #d81b60;
+            font-weight: 700;
+        }
+
+        /* Bingkai Foto Polaroid Beranimasi */
+        .photo-frame {
+            background: #ffffff;
+            padding: 10px 10px 16px 10px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            margin: 14px auto 18px auto;
+            max-width: 260px;
+            border: 1px solid #fce4ec;
+            transform: rotate(-2deg);
+            animation: sway 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        .photo-frame.tilt-right {
+            transform: rotate(2deg);
+            animation: swayRight 4s ease-in-out infinite;
+        }
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.04);
+            animation-play-state: paused;
+        }
+        .photo-box {
+            width: 100%;
+            height: 225px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #fce4ec;
+            position: relative;
+        }
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-1 {
+            object-position: 35% 35%;
+        }
+        .photo-2 {
+            transform: rotate(-90deg) scale(1.38);
+            object-position: center;
+        }
+        .photo-3 {
+            object-position: 65% 25%;
+        }
+        .photo-caption {
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: #d81b60;
+            font-weight: 600;
+            font-style: italic;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+            50% { transform: rotate(2deg) translateY(-5px); }
+        }
+        @keyframes swayRight {
+            0%, 100% { transform: rotate(2.5deg) translateY(0); }
+            50% { transform: rotate(-2deg) translateY(-5px); }
+        }
+
+        .card-list {
+            text-align: left;
+            background: #fff5f8;
+            padding: 16px 18px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            border-left: 4px solid #ec407a;
+        }
+        .card-item {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.55;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .card-item:last-child {
+            margin-bottom: 0;
+        }
+        .voucher-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .voucher {
+            background: #fff;
+            border: 2px dashed #f48fb1;
+            border-radius: 14px;
+            padding: 12px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #d81b60;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .voucher:hover, .voucher.selected {
+            background: #fce4ec;
+            border-style: solid;
+            transform: scale(1.03);
+        }
+        .signature {
+            margin-top: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: #777;
+            font-style: italic;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ec407a, #ab47bc);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 6px 15px rgba(236, 64, 122, 0.28);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(236, 64, 122, 0.38);
+        }
+        .btn-back {
+            background: #ffffff;
+            color: #d81b60;
+            border: 1.5px solid #f48fb1;
+            box-shadow: none;
+        }
+        .btn-back:hover {
+            background: #fff5f8;
+            box-shadow: 0 4px 10px rgba(236, 64, 122, 0.12);
+        }
+        .btn-run {
+            background: #f5f5f5;
+            color: #888;
+            border: 1.5px solid #ddd;
+            box-shadow: none;
+            transition: all 0.15s ease;
+        }
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 22px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            transition: background 0.3s, width 0.3s;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #ec407a;
+            width: 22px;
+            border-radius: 4px;
+        }
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 22px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Slide 1 -->
+        <div class="step active" id="step1">
+            <div class="icon">🚨</div>
+            <h1>PERHATIAN! Ada Surat Darurat!</h1>
+            <p>
+                Haloo <span class="highlight-name">Sayangku</span> yang lagi cemberut (tapi tetap paling cantik sedunia 🥰).
+            </p>
+            <p>
+                Aku, <span class="highlight-name">Prima Ardiansyah</span>, lagi kena sidang hati nurani gara-gara tingkahku sendiri. Ini web resmi permintaan maaf, dibaca pelan-pelan sampai habis ya!
+            </p>
+            <div class="btn-group">
+                <button class="btn" onclick="goToStep(2)">Buka Sidangnya 💌</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: Foto 1 -->
+        <div class="step" id="step2">
+            <h1>Lihat Deh Dua Manusia Ini 🥺</h1>
+            <div class="photo-frame">
+                <div class="photo-box">
+                    <img class="photo-1" src="maafin-prima/foto1.jpg" alt="Foto 1">
+                </div>
+                <div class="photo-caption">Ekspresi gemas yang nggak boleh hilang 💕</div>
+            </div>
+            <p>
+                Pas lihat foto ini aku langsung mikir: <em>"Kok tega banget ya si Prima bikin cewek semanis ini badmood?"</em>
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="goToStep(1)">← Kembali</button>
+                <button class="btn" onclick="goToStep(3)">Lanjut... →</button>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="step" id="step3">
+            <div class="icon">🙋‍♂️</div>
+            <h1>Pengakuan Dosa Tersangka Prima</h1>
+            <p>Tanpa pembelaan, tanpa pengacara, aku ngaku salah:</p>
+            <div class="card-list">
+                <div class="card-item"><span>🤡</span><span><strong>Egois & keras kepala:</strong> Kemarin egoku ketinggian, kalah jauh sama tingginya Monas.</span></div>
+                <div class="card-item"><span>🙉</span><span><strong>Kurang dengerin kamu:</strong> Harusnya aku diem terus peluk kamu, eh malah sibuk mikirin perasaan sendiri.</span></div>
+                <div class="card-item"><span>🥀</span><span><strong>Bikin kamu capek hati:</strong> Nggak seharusnya kamu sedih gara-gara pacar sendiri.</span></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="goToStep(2)">← Kembali</button>
+                <button class="btn" onclick="goToStep(4)">Hukumannya Apa? →</button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Foto 2 -->
+        <div class="step" id="step4">
+            <h1>Kenapa Kita Harus Baikan?</h1>
+            <div class="photo-frame tilt-right">
+                <div class="photo-box">
+                    <img class="photo-2" src="maafin-prima/foto2.jpg" alt="Foto 2">
+                </div>
+                <div class="photo-caption">Pose metal tapi hati tetap lembut ✨</div>
+            </div>
+            <p>
+                Soalnya kalau kamu marah, duniaku mendadak kayak kuah bakso tanpa micin—hambar banget, sayang!
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="goToStep(3)">← Kembali</button>
+                <button class="btn" onclick="goToStep(5)">Ada Janji Nih →</button>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="step" id="step5">
+            <div class="icon">🌱</div>
+            <h1>Update Sistem: Prima v2.0</h1>
+            <p>Mulai hari ini, aku janji sudah install pembaruan diri yang lebih baik buat kamu:</p>
+            <div class="card-list">
+                <div class="card-item"><span>✨</span><span><strong>Auto-Turunin Ego:</strong> Kalau beda pendapat, tarik napas dulu, nggak langsung emosi atau keras kepala.</span></div>
+                <div class="card-item"><span>✨</span><span><strong>Mode Pendengar Aktif:</strong> Dengerin semua keluh kesah kamu tanpa motong dan tanpa sibuk membela diri.</span></div>
+                <div class="card-item"><span>✨</span><span><strong>Prioritas #1:</strong> Jaga perasaan kamu lewat tindakan nyata, bukan cuma janji manis di website doang.</span></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="goToStep(4)">← Kembali</button>
+                <button class="btn" onclick="goToStep(6)">Pilih Hadiah! →</button>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="step" id="step6">
+            <div class="icon">🎁</div>
+            <h1>Pilih Voucher Sogokan Damai!</h1>
+            <p>Klik salah satu (atau semua!) buat ditagih ke Prima:</p>
+            <div class="voucher-grid">
+                <div class="voucher" onclick="this.classList.toggle('selected')">🍦 Jajan Es Krim</div>
+                <div class="voucher" onclick="this.classList.toggle('selected')">🍜 Makan Enak Bebas Pilih</div>
+                <div class="voucher" onclick="this.classList.toggle('selected')">🤗 Peluk Lama 10 Menit</div>
+                <div class="voucher" onclick="this.classList.toggle('selected')">🗣️ Dengerin Curhat Full</div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="goToStep(5)">← Kembali</button>
+                <button class="btn" onclick="goToStep(7)">Satu Langkah Lagi →</button>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="step" id="step7">
+            <div class="icon">🥺</div>
+            <h1>Jadi... Maafin Aku Ya, Sayang?</h1>
+            <p>
+                Kasih aku satu kesempatan lagi buat memperbaiki semuanya dan bikin kamu senyum lagi ya?
+            </p>
+            <div class="signature">
+                Dengan tulus, penuh penyesalan, dan cinta,<br>
+                <strong>Prima Ardiansyah</strong>
+            </div>
+            <div class="btn-group" id="choiceGroup">
+                <button class="btn" onclick="forgiveMe()">Iya, Aku Maafin Prima ❤️</button>
+                <button class="btn btn-run" id="runBtn" onmouseover="moveButton()" onclick="moveButton()">Masih Ngambek 😤</button>
+            </div>
+        </div>
+
+        <!-- Slide 8: Foto 3 -->
+        <div class="step" id="step8">
+            <div class="icon">🥰</div>
+            <h1>YEAYYY! MAKASIH BANYAK, SAYANG!</h1>
+            <div class="photo-frame">
+                <div class="photo-box">
+                    <img class="photo-3" src="maafin-prima/foto3.jpg" alt="Foto 3">
+                </div>
+                <div class="photo-caption">Resmi baikan lagi! I love you! ❤️</div>
+            </div>
+            <p>
+                Makasih banyak udah mau memaafkan <span class="highlight-name">Prima Ardiansyah</span>. Sekarang chat aku buat klaim voucher kamu! ✨💕
+            </p>
+            <div class="btn-group" style="margin-top: 8px;">
+                <button class="btn btn-back" onclick="goToStep(1)">Baca Lagi dari Awal</button>
+            </div>
+        </div>
+
+        <div class="progress" id="progressBar">
+            <div class="dot active" onclick="goToStep(1)"></div>
+            <div class="dot" onclick="goToStep(2)"></div>
+            <div class="dot" onclick="goToStep(3)"></div>
+            <div class="dot" onclick="goToStep(4)"></div>
+            <div class="dot" onclick="goToStep(5)"></div>
+            <div class="dot" onclick="goToStep(6)"></div>
+            <div class="dot" onclick="goToStep(7)"></div>
+        </div>
+    </div>
+
+    <script>
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            const progressBar = document.getElementById('progressBar');
+            if (stepNumber <= 7) {
+                progressBar.style.display = 'flex';
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === stepNumber - 1);
+                });
+            }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('runBtn');
+            const maxX = 120;
+            const maxY = 60;
+            const randomX = Math.floor(Math.random() * maxX * 2) - maxX;
+            const randomY = Math.floor(Math.random() * maxY * 2) - maxY;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function forgiveMe() {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step8').classList.add('active');
+            document.getElementById('progressBar').style.display = 'none';
+
+            const emojis = ['❤️', '💖', '✨', '🌸', '💕', '🥰'];
+            for (let i = 0; i < 55; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 90);
+            }
+        }
+    </script>
+
+</body>
+</html>
